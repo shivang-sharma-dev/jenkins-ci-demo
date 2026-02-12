@@ -1,13 +1,11 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'node:18'
+        }
+    }
 
     stages {
-        stage('Clone') {
-            steps {
-                echo "Code cloned automatically by Jenkins"
-            }
-        }
-
         stage('Build') {
             steps {
                 sh 'node -v'
